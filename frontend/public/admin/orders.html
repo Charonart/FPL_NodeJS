@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý đơn hàng | BRUTÁL Admin</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <h1 class="admin-header__title">Quản lý đơn hàng</h1>
+          <div class="admin-header__actions">
+            <select
+              class="input select"
+              id="status-filter"
+              style="min-width: 150px"
+            >
+              <option value="">Tất cả trạng thái</option>
+              <option value="pending">Chờ xác nhận</option>
+              <option value="processing">Đang xử lý</option>
+              <option value="shipping">Đang giao</option>
+              <option value="completed">Hoàn thành</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+          <!-- Orders Table -->
+          <div class="admin-card">
+            <div class="admin-card__body" id="orders-table">
+              <p class="text-muted">Đang tải danh sách đơn hàng...</p>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div id="orders-pagination"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="order-modal" class="modal" style="display: none">
+      <div class="modal__overlay"></div>
+      <div class="modal__content">
+        <div class="modal__header">
+          <h2 class="modal__title">Chi tiết đơn hàng</h2>
+          <button class="modal__close" id="modal-close">&times;</button>
+        </div>
+        <div class="modal__body" id="order-detail">
+          <!-- Order details will be rendered here -->
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn-secondary" id="modal-cancel">Đóng</button>
+          <select
+            class="input select"
+            id="order-status-update"
+            style="min-width: 150px"
+          >
+            <option value="">Cập nhật trạng thái</option>
+            <option value="processing">Xử lý</option>
+            <option value="shipping">Giao hàng</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="cancelled">Hủy</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/admin.js"></script>
+  </body>
+</html>

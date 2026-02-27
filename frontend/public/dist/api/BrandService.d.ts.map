@@ -1,0 +1,1 @@
+{"version":3,"file":"BrandService.d.ts","sourceRoot":"","sources":["../../../src/api/BrandService.ts"],"names":[],"mappings":"AAAA;;GAEG;AAGH,OAAO,KAAK,EAAE,KAAK,EAAE,MAAM,oBAAoB,CAAC;AAEhD,eAAO,MAAM,YAAY;IACvB;;OAEG;cACa,OAAO,CAAC,KAAK,EAAE,CAAC;IAKhC;;OAEG;mBACkB,OAAO,CAAC,KAAK,EAAE,CAAC;IAOrC;;OAEG;oBACmB,MAAM,GAAG,OAAO,CAAC,KAAK,CAAC;CAI9C,CAAC;AAEF,eAAe,YAAY,CAAC"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"BannerService.d.ts","sourceRoot":"","sources":["../../src/api/BannerService.ts"],"names":[],"mappings":"AAAA;;GAEG;AAGH,OAAO,KAAK,EAAE,MAAM,EAAE,MAAM,qBAAqB,CAAC;AAElD,eAAO,MAAM,aAAa;IACxB;;OAEG;cACa,OAAO,CAAC,MAAM,EAAE,CAAC;IAKjC;;OAEG;4BAC2B,MAAM,GAAG,OAAO,CAAC,MAAM,EAAE,CAAC;IAOxD;;OAEG;sBACqB,OAAO,CAAC,MAAM,EAAE,CAAC;CAG1C,CAAC;AAEF,eAAe,aAAa,CAAC"}

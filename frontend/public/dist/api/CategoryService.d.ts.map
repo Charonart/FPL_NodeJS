@@ -1,0 +1,1 @@
+{"version":3,"file":"CategoryService.d.ts","sourceRoot":"","sources":["../../../src/api/CategoryService.ts"],"names":[],"mappings":"AAAA;;GAEG;AAGH,OAAO,KAAK,EAAE,QAAQ,EAAE,MAAM,uBAAuB,CAAC;AAEtD,eAAO,MAAM,eAAe;IAC1B;;OAEG;cACa,OAAO,CAAC,QAAQ,EAAE,CAAC;IAKnC;;OAEG;yBACwB,OAAO,CAAC,QAAQ,EAAE,CAAC;IAO9C;;OAEG;oBACmB,MAAM,GAAG,OAAO,CAAC,QAAQ,CAAC;CAIjD,CAAC;AAEF,eAAe,eAAe,CAAC"}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Grid icon -->
+  <symbol id="grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <rect x="3" y="3" width="7" height="7"/>
+    <rect x="14" y="3" width="7" height="7"/>
+    <rect x="14" y="14" width="7" height="7"/>
+    <rect x="3" y="14" width="7" height="7"/>
+  </symbol>
+  
+  <!-- Home icon -->
+  <symbol id="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+    <polyline points="9 22 9 12 15 12 15 22"/>
+  </symbol>
+  
+  <!-- Kitchen icon -->
+  <symbol id="kitchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M6 2v14a2 2 0 002 2h8a2 2 0 002-2V2"/>
+    <path d="M6 10h12"/>
+    <circle cx="12" cy="14" r="1"/>
+  </symbol>
+  
+  <!-- Bedroom icon -->
+  <symbol id="bedroom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M2 4v16"/>
+    <path d="M2 8h18a2 2 0 012 2v10"/>
+    <path d="M2 17h20"/>
+    <path d="M6 8v9"/>
+  </symbol>
+  
+  <!-- Electronics icon -->
+  <symbol id="electronics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <rect x="2" y="3" width="20" height="14" rx="2"/>
+    <line x1="8" y1="21" x2="16" y2="21"/>
+    <line x1="12" y1="17" x2="12" y2="21"/>
+  </symbol>
+</svg>

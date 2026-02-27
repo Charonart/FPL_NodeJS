@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý sản phẩm | BRUTÁL Admin</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <h1 class="admin-header__title">Quản lý sản phẩm</h1>
+          <div class="admin-header__actions">
+            <button class="btn btn-primary" id="btn-add-product">
+              + Thêm sản phẩm
+            </button>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+          <!-- Filters -->
+          <div class="admin-card" style="margin-bottom: var(--space-3)">
+            <div class="admin-card__body">
+              <form id="search-form" class="flex gap-3 items-center">
+                <div class="input-group" style="flex: 1; max-width: 360px">
+                  <input
+                    type="text"
+                    id="search-input"
+                    class="input"
+                    placeholder="Tìm theo tên, SKU..."
+                  />
+                  <button type="submit" class="btn btn-primary">
+                    Tìm kiếm
+                  </button>
+                </div>
+                <select
+                  class="input select"
+                  style="width: 180px"
+                  id="category-filter"
+                >
+                  <option value="">Tất cả danh mục</option>
+                </select>
+                <select
+                  class="input select"
+                  style="width: 130px"
+                  id="status-filter"
+                >
+                  <option value="">Tất cả</option>
+                  <option value="true">Đang bán</option>
+                  <option value="false">Đã ẩn</option>
+                </select>
+              </form>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div class="admin-card">
+            <div class="admin-card__body" id="products-table">
+              <p class="text-muted">Đang tải danh sách sản phẩm...</p>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div id="products-pagination"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Product Edit/Create Modal -->
+    <div id="product-modal" class="modal" style="display: none">
+      <div class="modal__overlay"></div>
+      <div class="modal__content modal__content--wide">
+        <div class="modal__header">
+          <h2 class="modal__title" id="product-modal-title">
+            Thêm sản phẩm mới
+          </h2>
+          <button class="modal__close" id="product-modal-close">&times;</button>
+        </div>
+        <div class="modal__body" id="product-modal-body">
+          <!-- Product form will be rendered here -->
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn-secondary" id="product-modal-cancel">
+            Hủy
+          </button>
+          <button class="btn btn-primary" id="product-modal-save">
+            Lưu sản phẩm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/admin.js"></script>
+  </body>
+</html>

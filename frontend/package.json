@@ -1,0 +1,19 @@
+{
+  "name": "ecommerce-frontend",
+  "version": "1.0.0",
+  "description": "Minimalist Brutalism E-commerce Frontend",
+  "main": "public/dist/app.js",
+  "scripts": {
+    "build": "tsc && xcopy css public\\css /E /I /Y",
+    "watch": "tsc --watch",
+    "serve": "npx live-server public --port=5500",
+    "dev": "start cmd /k \"npm run watch\" && npm run serve"
+  },
+  "dependencies": {
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "live-server": "^1.2.2"
+  }
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm/Sửa sản phẩm | BRUTÁL Admin</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <h1 class="admin-header__title" id="page-title">Thêm sản phẩm mới</h1>
+          <div class="admin-header__actions">
+            <a href="/admin/products.html" class="btn btn-secondary"
+              >← Quay lại</a
+            >
+          </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+          <form id="product-form" class="admin-form">
+            <div class="grid grid-2" style="gap: var(--space-6)">
+              <!-- Left Column: Main Info -->
+              <div>
+                <div class="admin-card">
+                  <div class="admin-card__header">
+                    <h3 class="admin-card__title">Thông tin cơ bản</h3>
+                  </div>
+                  <div class="admin-card__body">
+                    <div class="form-group">
+                      <label for="name">Tên sản phẩm *</label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        class="input"
+                        required
+                        minlength="3"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="short_description">Mô tả ngắn</label>
+                      <textarea
+                        id="short_description"
+                        name="short_description"
+                        class="input textarea"
+                        rows="2"
+                      ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="description">Mô tả chi tiết</label>
+                      <textarea
+                        id="description"
+                        name="description"
+                        class="input textarea"
+                        rows="5"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: var(--space-4)">
+                  <div class="admin-card__header">
+                    <h3 class="admin-card__title">Giá & SKU</h3>
+                  </div>
+                  <div class="admin-card__body">
+                    <div class="grid grid-2" style="gap: var(--space-4)">
+                      <div class="form-group">
+                        <label for="price">Giá bán (VND) *</label>
+                        <input
+                          type="number"
+                          id="price"
+                          name="price"
+                          class="input"
+                          required
+                          min="0"
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="original_price">Giá gốc (VND)</label>
+                        <input
+                          type="number"
+                          id="original_price"
+                          name="original_price"
+                          class="input"
+                          min="0"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="grid grid-2" style="gap: var(--space-4)">
+                      <div class="form-group">
+                        <label for="sku">SKU</label>
+                        <input type="text" id="sku" name="sku" class="input" />
+                      </div>
+                      <div class="form-group">
+                        <label for="weight_grams">Trọng lượng (gram)</label>
+                        <input
+                          type="number"
+                          id="weight_grams"
+                          name="weight_grams"
+                          class="input"
+                          min="0"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Category, Status -->
+              <div>
+                <div class="admin-card">
+                  <div class="admin-card__header">
+                    <h3 class="admin-card__title">Phân loại</h3>
+                  </div>
+                  <div class="admin-card__body">
+                    <div class="form-group">
+                      <label for="category_id">Danh mục</label>
+                      <select
+                        id="category_id"
+                        name="category_id"
+                        class="input select"
+                      >
+                        <option value="">-- Chọn danh mục --</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="brand_id">Thương hiệu</label>
+                      <select
+                        id="brand_id"
+                        name="brand_id"
+                        class="input select"
+                      >
+                        <option value="">-- Chọn thương hiệu --</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: var(--space-4)">
+                  <div class="admin-card__header">
+                    <h3 class="admin-card__title">Hình ảnh</h3>
+                  </div>
+                  <div class="admin-card__body">
+                    <div id="image-list" class="image-list">
+                      <!-- Images will be loaded here -->
+                    </div>
+
+                    <div class="form-group" style="margin-top: var(--space-3)">
+                      <label for="new_image_url">Thêm ảnh (URL)</label>
+                      <div style="display: flex; gap: var(--space-2)">
+                        <input
+                          type="url"
+                          id="new_image_url"
+                          class="input"
+                          placeholder="https://example.com/image.jpg"
+                        />
+                        <button
+                          type="button"
+                          id="btn-add-image"
+                          class="btn btn-sm btn-secondary"
+                        >
+                          Thêm
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: var(--space-4)">
+                  <div class="admin-card__header">
+                    <h3 class="admin-card__title">Trạng thái</h3>
+                  </div>
+                  <div class="admin-card__body">
+                    <div class="form-group">
+                      <label class="checkbox-label">
+                        <input
+                          type="checkbox"
+                          id="is_active"
+                          name="is_active"
+                          checked
+                        />
+                        <span>Hiển thị (Active)</span>
+                      </label>
+                    </div>
+                    <div class="form-group">
+                      <label class="checkbox-label">
+                        <input
+                          type="checkbox"
+                          id="is_featured"
+                          name="is_featured"
+                        />
+                        <span>Sản phẩm nổi bật</span>
+                      </label>
+                    </div>
+                    <div class="form-group">
+                      <label class="checkbox-label">
+                        <input type="checkbox" id="is_new" name="is_new" />
+                        <span>Sản phẩm mới</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: var(--space-4)">
+                  <div class="admin-card__header">
+                    <h3 class="admin-card__title">SEO</h3>
+                  </div>
+                  <div class="admin-card__body">
+                    <div class="form-group">
+                      <label for="meta_title">Meta Title</label>
+                      <input
+                        type="text"
+                        id="meta_title"
+                        name="meta_title"
+                        class="input"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="meta_description">Meta Description</label>
+                      <textarea
+                        id="meta_description"
+                        name="meta_description"
+                        class="input textarea"
+                        rows="2"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="admin-card" style="margin-top: var(--space-4)">
+              <div
+                class="admin-card__body"
+                style="
+                  display: flex;
+                  gap: var(--space-4);
+                  justify-content: flex-end;
+                "
+              >
+                <a href="/admin/products.html" class="btn btn-secondary">Hủy</a>
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                  Lưu sản phẩm
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/admin.js"></script>
+  </body>
+</html>

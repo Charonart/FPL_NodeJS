@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý danh mục | BRUTÁL Admin</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <h1 class="admin-header__title">Quản lý danh mục</h1>
+          <div class="admin-header__actions">
+            <button class="btn btn-primary" id="btn-add-entity">
+              + Thêm danh mục
+            </button>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+          <!-- Filters -->
+          <div class="admin-card" style="margin-bottom: var(--space-3)">
+            <div class="admin-card__body">
+              <form id="search-form" class="flex gap-3 items-center">
+                <div class="input-group" style="flex: 1; max-width: 360px">
+                  <input
+                    type="text"
+                    id="search-input"
+                    class="input"
+                    placeholder="Tìm theo tên danh mục..."
+                  />
+                  <button type="submit" class="btn btn-primary">
+                    Tìm kiếm
+                  </button>
+                </div>
+                <select
+                  class="input select"
+                  style="width: 130px"
+                  id="status-filter"
+                >
+                  <option value="">Tất cả</option>
+                  <option value="true">Active</option>
+                  <option value="false">Inactive</option>
+                </select>
+              </form>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="admin-card">
+            <div class="admin-card__body" id="entity-table">
+              <p class="text-muted">Đang tải danh sách danh mục...</p>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div id="entity-pagination"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Edit/Create Modal -->
+    <div id="entity-modal" class="modal" style="display: none">
+      <div class="modal__overlay"></div>
+      <div class="modal__content">
+        <div class="modal__header">
+          <h2 class="modal__title" id="entity-modal-title">
+            Thêm danh mục mới
+          </h2>
+          <button class="modal__close" id="entity-modal-close">&times;</button>
+        </div>
+        <div class="modal__body" id="entity-modal-body">
+          <!-- Form will be rendered here -->
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn-secondary" id="entity-modal-cancel">
+            Hủy
+          </button>
+          <button class="btn btn-primary" id="entity-modal-save">
+            Lưu danh mục
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/admin.js"></script>
+  </body>
+</html>

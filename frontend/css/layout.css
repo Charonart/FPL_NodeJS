@@ -1,0 +1,217 @@
+/* ============================================
+   HEADER & NAVIGATION STYLES
+   ============================================ */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background-color: var(--color-bg-alt);
+    border-bottom: var(--border-brutal);
+    height: var(--header-height);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* Logo */
+.header__logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-black);
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+}
+
+/* Navigation */
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.nav-link {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    border-bottom-color: var(--accent-black);
+}
+
+/* Actions */
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Cart button with count */
+.cart-btn {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: var(--font-bold);
+    line-height: 18px;
+    text-align: center;
+    background-color: var(--accent-red);
+    color: var(--white);
+}
+
+.cart-count:empty,
+.cart-count[data-count="0"] {
+    display: none;
+}
+
+/* Search Overlay */
+.search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background-color: rgba(26, 26, 26, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+}
+
+.search-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-overlay__inner {
+    width: 100%;
+    max-width: 600px;
+    padding: var(--space-6);
+}
+
+.search-form {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.search-input {
+    flex: 1;
+    background-color: var(--white);
+}
+
+.search-close {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.search-close:hover {
+    background-color: var(--white);
+    color: var(--accent-black);
+}
+
+/* Mobile menu toggle */
+.menu-toggle {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header__nav {
+        display: none;
+    }
+
+
+    .menu-toggle {
+        display: flex;
+    }
+}
+
+/* User Dropdown */
+.user-dropdown {
+    position: relative;
+}
+
+.user-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.user-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+}
+
+.user-dropdown__menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 200px;
+    background-color: var(--white);
+    border: var(--border-medium);
+    padding: var(--space-2);
+    display: none;
+    flex-direction: column;
+    gap: var(--space-1);
+    box-shadow: var(--shadow-brutal);
+    z-index: var(--z-dropdown);
+}
+
+.user-dropdown:hover .user-dropdown__menu,
+.user-dropdown__menu.show {
+    display: flex;
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: var(--space-2) var(--space-4);
+    text-align: left;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--accent-black);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.dropdown-item:hover {
+    background-color: var(--concrete-100);
+}
+
+.dropdown-item.text-danger {
+    color: var(--accent-red);
+}
+
+.dropdown-item.text-danger:hover {
+    background-color: rgba(255, 68, 68, 0.1);
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Danh sách sản phẩm - BRUTÁL" />
+
+    <title>Sản Phẩm | BRUTÁL</title>
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="stylesheet" href="/css/pages/products.css" />
+  </head>
+  <body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Main Content -->
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <h1 class="display-lg">SẢN PHẨM</h1>
+          <p class="text-muted">Bộ sưu tập đồ gia dụng tối giản.</p>
+        </div>
+      </section>
+
+      <section class="section pt-0">
+        <div class="container">
+          <div class="product-layout">
+            <!-- Sidebar Filters -->
+            <aside class="product-sidebar">
+              <div class="filter-group">
+                <div class="filter-header">
+                  <h3 class="filter-title">DANH MỤC</h3>
+                </div>
+                <div class="filter-content" id="category-filters">
+                  <!-- Categories will be injected here -->
+                  <div class="skeleton-text"></div>
+                  <div class="skeleton-text"></div>
+                  <div class="skeleton-text"></div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-header">
+                  <h3 class="filter-title">THƯƠNG HIỆU</h3>
+                </div>
+                <div class="filter-content" id="brand-filters">
+                  <!-- Brands will be injected here -->
+                  <div class="skeleton-text"></div>
+                  <div class="skeleton-text"></div>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-header">
+                  <h3 class="filter-title">GIÁ</h3>
+                </div>
+                <div class="filter-content">
+                  <div class="price-range">
+                    <input
+                      type="number"
+                      id="min-price"
+                      class="input input-sm"
+                      placeholder="Từ"
+                    />
+                    <span class="separator">-</span>
+                    <input
+                      type="number"
+                      id="max-price"
+                      class="input input-sm"
+                      placeholder="Đến"
+                    />
+                  </div>
+                  <button
+                    id="apply-price"
+                    class="btn btn-secondary btn-sm w-100 mt-2"
+                  >
+                    ÁP DỤNG
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="product-main">
+              <!-- Toolbar -->
+              <div class="product-toolbar">
+                <div class="toolbar-left">
+                  <span class="product-count" id="product-count"
+                    >Đang tải...</span
+                  >
+                </div>
+                <div class="toolbar-right">
+                  <select class="select" id="sort-select">
+                    <option value="newest">Mới nhất</option>
+                    <option value="bestseller">Bán chạy</option>
+                    <option value="price_asc">Giá: Thấp đến Cao</option>
+                    <option value="price_desc">Giá: Cao đến Thấp</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Active Filters -->
+              <div class="active-filters" id="active-filters"></div>
+
+              <!-- Grid -->
+              <div id="products-grid">
+                <!-- Products will be injected here -->
+                <div class="text-center py-10">Đang tải sản phẩm...</div>
+              </div>
+
+              <!-- Pagination -->
+              <div class="pagination-container" id="pagination"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__col">
+            <h4 class="footer__title">BRUTÁL</h4>
+            <p class="footer__text">
+              Đồ gia dụng tối giản theo phong cách Brutalism.<br />
+              Raw. Functional. Minimal.
+            </p>
+          </div>
+          <div class="footer__col">
+            <h5 class="footer__heading">LIÊN KẾT</h5>
+            <ul class="footer__links">
+              <li><a href="/products.html">Tất cả sản phẩm</a></li>
+              <li>
+                <a href="/products.html?featured=true">Sản phẩm nổi bật</a>
+              </li>
+              <li><a href="/products.html?sort=newest">Sản phẩm mới</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h5 class="footer__heading">DANH MỤC</h5>
+            <ul class="footer__links" id="footer-categories">
+              <!-- Can be dynamic or static for now -->
+              <li><a href="/products.html">Đồ gia dụng</a></li>
+              <li><a href="/products.html">Nhà bếp</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h5 class="footer__heading">LIÊN HỆ</h5>
+            <ul class="footer__contact">
+              <li>Email: hello@brutal.vn</li>
+              <li>Hotline: 1900 1234</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="divider" />
+        <div class="footer__bottom">
+          <p class="footer__copyright">© 2026 BRUTÁL. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/app.js"></script>
+  </body>
+</html>

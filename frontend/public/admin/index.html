@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | BRUTÁL Admin</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div id="admin-sidebar"></div>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <h1 class="admin-header__title">Dashboard</h1>
+          <div class="admin-header__actions">
+            <span class="text-sm text-muted">Xin chào, Admin</span>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <div class="admin-content">
+          <!-- Stats Cards -->
+          <section id="stats-section">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card__label">Đang tải...</div>
+                <div class="stat-card__value">--</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__label">Đang tải...</div>
+                <div class="stat-card__value">--</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__label">Đang tải...</div>
+                <div class="stat-card__value">--</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__label">Đang tải...</div>
+                <div class="stat-card__value">--</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recent Orders & Top Products -->
+          <div class="grid grid-2" style="margin-top: var(--space-6)">
+            <!-- Recent Orders -->
+            <div class="admin-card">
+              <div class="admin-card__header">
+                <h3 class="admin-card__title">Đơn hàng gần đây</h3>
+                <a href="/admin/orders.html" class="btn btn-sm btn-secondary"
+                  >Xem tất cả</a
+                >
+              </div>
+              <div class="admin-card__body" id="recent-orders">
+                <p class="text-muted">Đang tải...</p>
+              </div>
+            </div>
+
+            <!-- Top Products -->
+            <div class="admin-card">
+              <div class="admin-card__header">
+                <h3 class="admin-card__title">Sản phẩm bán chạy</h3>
+                <a href="/admin/products.html" class="btn btn-sm btn-secondary"
+                  >Xem tất cả</a
+                >
+              </div>
+              <div class="admin-card__body" id="top-products">
+                <p class="text-muted">Đang tải...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/admin.js"></script>
+  </body>
+</html>

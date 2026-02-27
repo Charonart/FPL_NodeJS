@@ -1,0 +1,56 @@
+Authentication / Register: POST {{base_url}}/auth/register
+Authentication / Login: POST {{base_url}}/auth/login
+Authentication / Get Me: GET {{base_url}}/auth/me
+Admin / Dashboard / Get Stats: GET {{base_url}}/admin/stats
+Admin / Dashboard / Recent Orders: GET {{base_url}}/admin/orders/recent?limit=10
+Admin / Products / List Products: GET {{base_url}}/admin/products?page=1&limit=20
+Admin / Products / Get Product: GET {{base_url}}/admin/products/:id
+Admin / Products / Create Product: POST {{base_url}}/admin/products
+Admin / Products / Update Product: PUT {{base_url}}/admin/products/:id
+Admin / Products / Delete Product: DELETE {{base_url}}/admin/products/:id
+Admin / Variants / List Variants: GET {{base_url}}/admin/products/:productId/variants
+Admin / Variants / Create Variant: POST {{base_url}}/admin/products/:productId/variants
+Admin / Variants / Update Variant: PUT {{base_url}}/admin/variants/:id
+Admin / Variants / Delete Variant: DELETE {{base_url}}/admin/variants/:id
+Admin / Images / List Images: GET {{base_url}}/admin/products/:productId/images
+Admin / Images / Add Image: POST {{base_url}}/admin/products/:productId/images
+Admin / Images / Update Image: PUT {{base_url}}/admin/images/:id
+Admin / Images / Set Primary: PUT {{base_url}}/admin/images/:id/primary
+Admin / Images / Delete Image: DELETE {{base_url}}/admin/images/:id
+Admin / Gifts / Gift Entity CRUD / List Gifts (Paginated): GET {{base_url}}/admin/gifts/manage?page=1&limit=20
+Admin / Gifts / Gift Entity CRUD / Get Gift: GET {{base_url}}/admin/gifts/:id
+Admin / Gifts / Gift Entity CRUD / Create Gift: POST {{base_url}}/admin/gifts/manage
+Admin / Gifts / Gift Entity CRUD / Update Gift: PUT {{base_url}}/admin/gifts/:id
+Admin / Gifts / Gift Entity CRUD / Delete Gift: DELETE {{base_url}}/admin/gifts/:id
+Admin / Gifts / Product-Gift Associations / List All Gifts (for dropdown): GET {{base_url}}/admin/gifts
+Admin / Gifts / Product-Gift Associations / List Product Gifts: GET {{base_url}}/admin/products/:productId/gifts
+Admin / Gifts / Product-Gift Associations / Add Gift to Product: POST {{base_url}}/admin/products/:productId/gifts
+Admin / Gifts / Product-Gift Associations / Remove Gift from Product: DELETE {{base_url}}/admin/products/:productId/gifts/:giftId
+Admin / Orders / List Orders: GET {{base_url}}/admin/orders?page=1&limit=15
+Admin / Orders / Get Order Detail: GET {{base_url}}/admin/orders/:id
+Admin / Orders / Update Order Status: PATCH {{base_url}}/admin/orders/:id
+Admin / Categories / List Categories: GET {{base_url}}/admin/categories?page=1&limit=20
+Admin / Categories / Get Category: GET {{base_url}}/admin/categories/:id
+Admin / Categories / Create Category: POST {{base_url}}/admin/categories
+Admin / Categories / Update Category: PUT {{base_url}}/admin/categories/:id
+Admin / Categories / Delete Category: DELETE {{base_url}}/admin/categories/:id
+Admin / Brands / List Brands: GET {{base_url}}/admin/brands?page=1&limit=20
+Admin / Brands / Get Brand: GET {{base_url}}/admin/brands/:id
+Admin / Brands / Create Brand: POST {{base_url}}/admin/brands
+Admin / Brands / Update Brand: PUT {{base_url}}/admin/brands/:id
+Admin / Brands / Delete Brand: DELETE {{base_url}}/admin/brands/:id
+Public / Search & Trending / Get Trending Keywords: GET {{base_url}}/search/trending?limit=5
+Public / Search & Trending / Log Search Query: POST {{base_url}}/search/log
+Public / Products / Get All Products: GET {{base_url}}/products?page=1&limit=10&sort=newest&featured=true
+Public / Products / Get Product Detail: GET {{base_url}}/products/:slug
+Public / Categories / Get All Categories: GET {{base_url}}/categories?home_only=true
+Public / Categories / Get Category Detail: GET {{base_url}}/categories/:slug
+Public / Brands / Get All Brands: GET {{base_url}}/brands?featured=true
+Public / Brands / Get Brand Detail: GET {{base_url}}/brands/:slug
+Public / Banners / Get Banners: GET {{base_url}}/banners?position=home_top
+Public / Banners / Get Banner Detail: GET {{base_url}}/banners/:id
+Cart / Get Cart: GET {{base_url}}/cart
+Cart / Add to Cart: POST {{base_url}}/cart
+Cart / Update Cart Item Quantity: PUT {{base_url}}/cart
+Cart / Remove Item from Cart: DELETE {{base_url}}/cart/:productId
+Cart / Clear Cart: DELETE {{base_url}}/cart

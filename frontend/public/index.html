@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BRUTÁL - Đồ gia dụng tối giản theo phong cách Brutalism. Raw. Functional. Minimal."
+    />
+
+    <title>BRUTÁL | Đồ Gia Dụng Tối Giản</title>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/layout.css" />
+    <link rel="stylesheet" href="/css/pages/home.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+      <div class="search-overlay__inner">
+        <form class="search-form" id="search-form">
+          <input
+            type="search"
+            class="input search-input"
+            placeholder="TÌM KIẾM SẢN PHẨM..."
+            id="search-input"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">TÌM</button>
+          <button
+            type="button"
+            class="btn btn-icon search-close"
+            id="search-close"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <div id="hero-section">
+        <section class="hero">
+          <div class="container">
+            <div class="hero__content">
+              <p class="label">Đang tải...</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Categories Section -->
+      <div id="categories-section"></div>
+
+      <!-- Featured Products Section -->
+      <div id="featured-section"></div>
+
+      <!-- New Products Section -->
+      <div id="new-products-section"></div>
+
+      <!-- Brands Section -->
+      <div id="brands-section"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <!-- Brand -->
+          <div class="footer__col">
+            <h4 class="footer__title">BRUTÁL</h4>
+            <p class="footer__text">
+              Đồ gia dụng tối giản theo phong cách Brutalism.<br />
+              Raw. Functional. Minimal.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer__col">
+            <h5 class="footer__heading">LIÊN KẾT</h5>
+            <ul class="footer__links">
+              <li><a href="/products.html">Tất cả sản phẩm</a></li>
+              <li>
+                <a href="/products.html?featured=true">Sản phẩm nổi bật</a>
+              </li>
+              <li><a href="/products.html?sort=newest">Sản phẩm mới</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div class="footer__col">
+            <h5 class="footer__heading">DANH MỤC</h5>
+            <ul class="footer__links" id="footer-categories">
+              <li><a href="/products.html">Đồ gia dụng</a></li>
+              <li><a href="/products.html">Nhà bếp</a></li>
+              <li><a href="/products.html">Phòng ngủ</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="footer__col">
+            <h5 class="footer__heading">LIÊN HỆ</h5>
+            <ul class="footer__contact">
+              <li>Email: hello@brutal.vn</li>
+              <li>Hotline: 1900 1234</li>
+              <li>Địa chỉ: 123 Nguyễn Huệ, Q1, HCM</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="footer__bottom">
+          <p class="footer__copyright">© 2026 BRUTÁL. All rights reserved.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">FB</a>
+            <a href="#" class="social-link" aria-label="Instagram">IG</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/app.js"></script>
+  </body>
+</html>

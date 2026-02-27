@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Đăng nhập hoặc đăng ký tài khoản BRUTÁL"
+    />
+    <title>Đăng nhập | BRUTÁL</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/reset.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/css/typography.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages/auth.css" />
+  </head>
+  <body>
+    <div class="auth-layout">
+      <div class="auth-container">
+        <div class="auth-card">
+          <!-- Header -->
+          <div class="auth-card__header">
+            <a href="/" class="auth-card__logo">BRUTÁL</a>
+            <h1 class="auth-card__title">Chào mừng</h1>
+            <p class="auth-card__subtitle">Đăng nhập hoặc tạo tài khoản mới</p>
+          </div>
+
+          <!-- Tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Đăng nhập</button>
+            <button class="auth-tab" data-tab="register">Đăng ký</button>
+          </div>
+
+          <!-- Messages -->
+          <div id="auth-error" class="auth-error"></div>
+          <div id="auth-success" class="auth-success"></div>
+
+          <!-- Login Panel -->
+          <div id="login-panel" class="auth-panel active">
+            <form id="login-form" class="auth-form">
+              <div class="form-group">
+                <label for="login-email">Email</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  name="email"
+                  class="input"
+                  placeholder="email@example.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Mật khẩu</label>
+                <div class="password-wrapper">
+                  <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    class="input"
+                    placeholder="••••••••"
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit">
+                ĐĂNG NHẬP
+              </button>
+            </form>
+
+            <div class="auth-footer">
+              Chưa có tài khoản? <a href="?tab=register">Đăng ký ngay</a>
+            </div>
+          </div>
+
+          <!-- Register Panel -->
+          <div id="register-panel" class="auth-panel">
+            <form id="register-form" class="auth-form">
+              <div class="form-group">
+                <label for="register-name">Họ và tên</label>
+                <input
+                  type="text"
+                  id="register-name"
+                  name="full_name"
+                  class="input"
+                  placeholder="Nguyễn Văn A"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-email">Email</label>
+                <input
+                  type="email"
+                  id="register-email"
+                  name="email"
+                  class="input"
+                  placeholder="email@example.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-phone">Số điện thoại (tùy chọn)</label>
+                <input
+                  type="tel"
+                  id="register-phone"
+                  name="phone_number"
+                  class="input"
+                  placeholder="0912345678"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-password">Mật khẩu</label>
+                <input
+                  type="password"
+                  id="register-password"
+                  name="password"
+                  class="input"
+                  placeholder="Ít nhất 6 ký tự"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-confirm">Xác nhận mật khẩu</label>
+                <input
+                  type="password"
+                  id="register-confirm"
+                  name="confirm_password"
+                  class="input"
+                  placeholder="Nhập lại mật khẩu"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit">
+                TẠO TÀI KHOẢN
+              </button>
+            </form>
+
+            <div class="auth-footer">
+              Đã có tài khoản? <a href="?tab=login">Đăng nhập</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/dist/auth.js"></script>
+  </body>
+</html>

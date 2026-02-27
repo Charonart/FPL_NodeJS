@@ -1,0 +1,1138 @@
+{
+  "info": {
+    "_postman_id": "e4c5b3a1-8d2a-4b5c-9e1f-2a3b4c5d6e7f",
+    "name": "Ecommerce API",
+    "description": "API collection for Ecommerce Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"123456\",\n  \"full_name\": \"Admin User\",\n  \"phone_number\": \"0987654321\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.success) { pm.environment.set(\"token\", jsonData.data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Dashboard",
+          "item": [
+            {
+              "name": "Get Stats",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/stats",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "stats"]
+                }
+              }
+            },
+            {
+              "name": "Recent Orders",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/orders/recent?limit=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "orders", "recent"],
+                  "query": [{ "key": "limit", "value": "10" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Products",
+          "item": [
+            {
+              "name": "List Products",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/products?page=1&limit=20",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products"],
+                  "query": [
+                    { "key": "page", "value": "1" },
+                    { "key": "limit", "value": "20" },
+                    { "key": "q", "value": "", "disabled": true },
+                    { "key": "category_id", "value": "", "disabled": true },
+                    { "key": "is_active", "value": "true", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Product",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/products/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products", ":id"],
+                  "variable": [{ "key": "id", "value": "{{product_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Create Product",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();",
+                      "if (jsonData.success) { pm.environment.set(\"product_id\", jsonData.data.id); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sản phẩm mới\",\n  \"price\": 150000,\n  \"original_price\": 200000,\n  \"description\": \"Mô tả chi tiết\",\n  \"short_description\": \"Mô tả ngắn\",\n  \"weight_grams\": 500,\n  \"is_featured\": true,\n  \"is_new\": true,\n  \"is_active\": true\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/products",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products"]
+                }
+              }
+            },
+            {
+              "name": "Update Product",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"price\": 120000,\n  \"is_featured\": false\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/products/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products", ":id"],
+                  "variable": [{ "key": "id", "value": "{{product_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Delete Product",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/products/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products", ":id"],
+                  "variable": [{ "key": "id", "value": "{{product_id}}" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Variants",
+          "item": [
+            {
+              "name": "List Variants",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/products/:productId/variants",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products", ":productId", "variants"],
+                  "variable": [
+                    { "key": "productId", "value": "{{product_id}}" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Create Variant",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();",
+                      "if (jsonData.success) { pm.environment.set(\"variant_id\", jsonData.data.id); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sku\": \"SKU-001\",\n  \"color\": \"Đỏ\",\n  \"size\": \"M\",\n  \"stock_quantity\": 100,\n  \"price_override\": 160000\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/products/:productId/variants",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products", ":productId", "variants"],
+                  "variable": [
+                    { "key": "productId", "value": "{{product_id}}" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Update Variant",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stock_quantity\": 50\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/variants/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "variants", ":id"],
+                  "variable": [{ "key": "id", "value": "{{variant_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Delete Variant",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/variants/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "variants", ":id"],
+                  "variable": [{ "key": "id", "value": "{{variant_id}}" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Images",
+          "item": [
+            {
+              "name": "List Images",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/products/:productId/images",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products", ":productId", "images"],
+                  "variable": [
+                    { "key": "productId", "value": "{{product_id}}" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Add Image",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();",
+                      "if (jsonData.success) { pm.environment.set(\"image_id\", jsonData.data.id); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"image_url\": \"https://example.com/image.jpg\",\n  \"is_primary\": true,\n  \"alt_text\": \"Product image\",\n  \"display_order\": 0\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/products/:productId/images",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "products", ":productId", "images"],
+                  "variable": [
+                    { "key": "productId", "value": "{{product_id}}" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Update Image",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"display_order\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/images/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "images", ":id"],
+                  "variable": [{ "key": "id", "value": "{{image_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Set Primary",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/images/:id/primary",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "images", ":id", "primary"],
+                  "variable": [{ "key": "id", "value": "{{image_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Delete Image",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/images/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "images", ":id"],
+                  "variable": [{ "key": "id", "value": "{{image_id}}" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Gifts",
+          "item": [
+            {
+              "name": "Gift Entity CRUD",
+              "item": [
+                {
+                  "name": "List Gifts (Paginated)",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "url": {
+                      "raw": "{{base_url}}/admin/gifts/manage?page=1&limit=20",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "gifts", "manage"],
+                      "query": [
+                        { "key": "page", "value": "1" },
+                        { "key": "limit", "value": "20" },
+                        { "key": "q", "value": "", "disabled": true },
+                        {
+                          "key": "is_active",
+                          "value": "true",
+                          "disabled": true
+                        },
+                        {
+                          "key": "gift_type",
+                          "value": "product",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "Get Gift",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "url": {
+                      "raw": "{{base_url}}/admin/gifts/:id",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "gifts", ":id"],
+                      "variable": [{ "key": "id", "value": "{{gift_id}}" }]
+                    }
+                  }
+                },
+                {
+                  "name": "Create Gift",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonData = pm.response.json();",
+                          "if (jsonData.success) { pm.environment.set(\"gift_id\", jsonData.data.id); }"
+                        ],
+                        "type": "text/javascript"
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      { "key": "Content-Type", "value": "application/json" },
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Quà tặng mới\",\n  \"description\": \"Mô tả quà tặng\",\n  \"image_url\": \"\",\n  \"gift_type\": \"product\",\n  \"min_order_value\": 0,\n  \"total_quantity\": 100,\n  \"is_active\": true\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/admin/gifts/manage",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "gifts", "manage"]
+                    }
+                  }
+                },
+                {
+                  "name": "Update Gift",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      { "key": "Content-Type", "value": "application/json" },
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"Quà tặng cập nhật\",\n  \"is_active\": true\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/admin/gifts/:id",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "gifts", ":id"],
+                      "variable": [{ "key": "id", "value": "{{gift_id}}" }]
+                    }
+                  }
+                },
+                {
+                  "name": "Delete Gift",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "url": {
+                      "raw": "{{base_url}}/admin/gifts/:id",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "gifts", ":id"],
+                      "variable": [{ "key": "id", "value": "{{gift_id}}" }]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Product-Gift Associations",
+              "item": [
+                {
+                  "name": "List All Gifts (for dropdown)",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "url": {
+                      "raw": "{{base_url}}/admin/gifts",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "gifts"]
+                    }
+                  }
+                },
+                {
+                  "name": "List Product Gifts",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "url": {
+                      "raw": "{{base_url}}/admin/products/:productId/gifts",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "products", ":productId", "gifts"],
+                      "variable": [
+                        { "key": "productId", "value": "{{product_id}}" }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "Add Gift to Product",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      { "key": "Content-Type", "value": "application/json" },
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"gift_id\": \"GIFT_UUID_HERE\"\n}"
+                    },
+                    "url": {
+                      "raw": "{{base_url}}/admin/products/:productId/gifts",
+                      "host": ["{{base_url}}"],
+                      "path": ["admin", "products", ":productId", "gifts"],
+                      "variable": [
+                        { "key": "productId", "value": "{{product_id}}" }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "name": "Remove Gift from Product",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      { "key": "Authorization", "value": "Bearer {{token}}" }
+                    ],
+                    "url": {
+                      "raw": "{{base_url}}/admin/products/:productId/gifts/:giftId",
+                      "host": ["{{base_url}}"],
+                      "path": [
+                        "admin",
+                        "products",
+                        ":productId",
+                        "gifts",
+                        ":giftId"
+                      ],
+                      "variable": [
+                        { "key": "productId", "value": "{{product_id}}" },
+                        { "key": "giftId", "value": "GIFT_UUID_HERE" }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Orders",
+          "item": [
+            {
+              "name": "List Orders",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/orders?page=1&limit=15",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "orders"],
+                  "query": [
+                    { "key": "page", "value": "1" },
+                    { "key": "limit", "value": "15" },
+                    { "key": "status", "value": "pending", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Order Detail",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/orders/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "orders", ":id"],
+                  "variable": [{ "key": "id", "value": "{{order_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Update Order Status",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"processing\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/orders/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "orders", ":id"],
+                  "variable": [{ "key": "id", "value": "{{order_id}}" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Categories",
+          "item": [
+            {
+              "name": "List Categories",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/categories?page=1&limit=20",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "categories"],
+                  "query": [
+                    { "key": "page", "value": "1" },
+                    { "key": "limit", "value": "20" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Category",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/categories/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "categories", ":id"],
+                  "variable": [{ "key": "id", "value": "{{category_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Create Category",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();",
+                      "if (jsonData.success) { pm.environment.set(\"category_id\", jsonData.data.id); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Danh mục mới\",\n  \"description\": \"Mô tả danh mục\",\n  \"image_url\": \"\",\n  \"is_active\": true,\n  \"show_on_home\": false,\n  \"display_order\": 0\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/categories",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "categories"]
+                }
+              }
+            },
+            {
+              "name": "Update Category",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Danh mục cập nhật\",\n  \"is_active\": true\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/categories/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "categories", ":id"],
+                  "variable": [{ "key": "id", "value": "{{category_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Delete Category",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/categories/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "categories", ":id"],
+                  "variable": [{ "key": "id", "value": "{{category_id}}" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Brands",
+          "item": [
+            {
+              "name": "List Brands",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/brands?page=1&limit=20",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "brands"],
+                  "query": [
+                    { "key": "page", "value": "1" },
+                    { "key": "limit", "value": "20" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Brand",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/brands/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "brands", ":id"],
+                  "variable": [{ "key": "id", "value": "{{brand_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Create Brand",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonData = pm.response.json();",
+                      "if (jsonData.success) { pm.environment.set(\"brand_id\", jsonData.data.id); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Thương hiệu mới\",\n  \"description\": \"Mô tả thương hiệu\",\n  \"logo_url\": \"\",\n  \"is_active\": true,\n  \"is_featured\": false\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/brands",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "brands"]
+                }
+              }
+            },
+            {
+              "name": "Update Brand",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Thương hiệu cập nhật\",\n  \"is_featured\": true\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/brands/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "brands", ":id"],
+                  "variable": [{ "key": "id", "value": "{{brand_id}}" }]
+                }
+              }
+            },
+            {
+              "name": "Delete Brand",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/admin/brands/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["admin", "brands", ":id"],
+                  "variable": [{ "key": "id", "value": "{{brand_id}}" }]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Search & Trending",
+          "item": [
+            {
+              "name": "Get Trending Keywords",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/search/trending?limit=5",
+                  "host": ["{{base_url}}"],
+                  "path": ["search", "trending"],
+                  "query": [{ "key": "limit", "value": "5" }]
+                }
+              }
+            },
+            {
+              "name": "Log Search Query",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"keyword\": \"iphone 15\" }"
+                },
+                "url": {
+                  "raw": "{{base_url}}/search/log",
+                  "host": ["{{base_url}}"],
+                  "path": ["search", "log"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Products",
+          "item": [
+            {
+              "name": "Get All Products",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/products?page=1&limit=10&sort=newest&featured=true",
+                  "host": ["{{base_url}}"],
+                  "path": ["products"],
+                  "query": [
+                    { "key": "page", "value": "1" },
+                    { "key": "limit", "value": "10" },
+                    { "key": "sort", "value": "newest" },
+                    { "key": "featured", "value": "true" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Get Product Detail",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/products/:slug",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", ":slug"],
+                  "variable": [{ "key": "slug", "value": "product-slug" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Categories",
+          "item": [
+            {
+              "name": "Get All Categories",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/categories?home_only=true",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories"],
+                  "query": [{ "key": "home_only", "value": "true" }]
+                }
+              }
+            },
+            {
+              "name": "Get Category Detail",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/categories/:slug",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", ":slug"],
+                  "variable": [{ "key": "slug", "value": "bach-hoa" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Brands",
+          "item": [
+            {
+              "name": "Get All Brands",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/brands?featured=true",
+                  "host": ["{{base_url}}"],
+                  "path": ["brands"],
+                  "query": [{ "key": "featured", "value": "true" }]
+                }
+              }
+            },
+            {
+              "name": "Get Brand Detail",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/brands/:slug",
+                  "host": ["{{base_url}}"],
+                  "path": ["brands", ":slug"],
+                  "variable": [{ "key": "slug", "value": "nest-100" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Banners",
+          "item": [
+            {
+              "name": "Get Banners",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/banners?position=home_top",
+                  "host": ["{{base_url}}"],
+                  "path": ["banners"],
+                  "query": [{ "key": "position", "value": "home_top" }]
+                }
+              }
+            },
+            {
+              "name": "Get Banner Detail",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{base_url}}/banners/:id",
+                  "host": ["{{base_url}}"],
+                  "path": ["banners", ":id"],
+                  "variable": [{ "key": "id", "value": "uuid-bn-01" }]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            }
+          }
+        },
+        {
+          "name": "Add to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{product_id}}\",\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            }
+          }
+        },
+        {
+          "name": "Update Cart Item Quantity",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{product_id}}\",\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            }
+          }
+        },
+        {
+          "name": "Remove Item from Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/cart/:productId",
+              "host": ["{{base_url}}"],
+              "path": ["cart", ":productId"],
+              "variable": [{ "key": "productId", "value": "{{product_id}}" }]
+            }
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "product_id", "value": "", "type": "string" },
+    { "key": "variant_id", "value": "", "type": "string" },
+    { "key": "image_id", "value": "", "type": "string" },
+    { "key": "order_id", "value": "", "type": "string" },
+    { "key": "category_id", "value": "", "type": "string" },
+    { "key": "brand_id", "value": "", "type": "string" }
+  ]
+}
