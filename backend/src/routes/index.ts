@@ -7,6 +7,7 @@ import categoryRoutes from "./categoryRoutes";
 import brandRoutes from "./brandRoutes";
 import bannerRoutes from "./bannerRoutes";
 import cartRoutes from "./cartRoutes";
+import orderRoutes from "./orderRoutes";
 
 const router = Router();
 
@@ -19,5 +20,6 @@ router.use("/categories", categoryRoutes);
 router.use("/brands", brandRoutes);
 router.use("/banners", bannerRoutes);
 router.use("/cart", cartRoutes);
+router.use("/orders", orderRoutes);
 
 export default router;

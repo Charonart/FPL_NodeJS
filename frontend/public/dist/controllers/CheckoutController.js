@@ -2,6 +2,7 @@
  * Checkout Controller — Logic for Checkout Page
  */
 import { CartService } from "../api/CartService.js";
+import { apiClient } from "../api/ApiClient.js";
 import { renderCheckoutPage, renderCheckoutSuccess, } from "../views/CheckoutView.js";
 class CheckoutController {
     /**
@@ -48,7 +49,7 @@ class CheckoutController {
     /**
      * Validate form and place order
      */
-    placeOrder() {
+    async placeOrder() {
         const form = document.getElementById("checkout-form");
         if (!form)
             return;
@@ -74,31 +75,56 @@ class CheckoutController {
         const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || "cod";
         const items = CartService.getItems();
         const total = CartService.getTotal();
-        // Build order data (for future backend integration)
+        // Build order data for backend integration
         const orderData = {
-            customer: { name, email, phone },
-            shipping: { address, city, district },
-            note,
+            customer_name: name,
+            customer_email: email,
+            customer_phone: phone,
+            shipping_address: { address, city, district },
+            subtotal: total,
+            shipping_fee: 0,
+            discount_amount: 0,
+            total_amount: total,
+            customer_note: note,
+            shipping_method: "standard",
             payment_method: paymentMethod,
             items: items.map((item) => ({
                 product_id: item.productId,
+                product_name: item.name,
+                unit_price: item.price,
                 quantity: item.quantity,
-                price: item.price,
+                total_price: item.price * item.quantity,
             })),
-            total_amount: total,
         };
-        console.log("[CheckoutController] Order data:", orderData);
-        // Generate a mock order number
-        const orderNumber = `BRT-${Date.now().toString(36).toUpperCase()}`;
-        // Clear cart
-        CartService.clear();
-        // Show success
-        const container = document.getElementById("checkout-container");
-        if (container) {
-            container.innerHTML = renderCheckoutSuccess(orderNumber);
+        console.log("[CheckoutController] Sending order data:", orderData);
+        try {
+            const btn = document.getElementById("btn-place-order");
+            if (btn)
+                btn.disabled = true;
+            // Call API
+            const result = await apiClient.post("/orders", orderData);
+            if (!result.success) {
+                throw new Error(result.message || "Failed to place order");
+            }
+            // Clear cart
+            CartService.clear();
+            // Show success
+            const container = document.getElementById("checkout-container");
+            if (container) {
+                container.innerHTML = renderCheckoutSuccess(result.data.order_number);
+            }
+            // Update page title
+            document.title = "Đặt hàng thành công | BRUTÁL";
         }
-        // Update page title
-        document.title = "Đặt hàng thành công | BRUTÁL";
+        catch (error) {
+            console.error("[CheckoutController] Order failed:", error);
+            alert("Đã có lỗi xảy ra khi đặt hàng: " + error.message);
+        }
+        finally {
+            const btn = document.getElementById("btn-place-order");
+            if (btn)
+                btn.disabled = false;
+        }
     }
 }
 export const checkoutController = new CheckoutController();

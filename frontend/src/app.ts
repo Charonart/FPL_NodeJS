@@ -10,6 +10,14 @@ import { productsController } from "./controllers/ProductsController.js";
 document.addEventListener("DOMContentLoaded", async () => {
   console.log("[App] Initializing...");
 
+  try {
+    // Load global cart state first so header badge and checkout have access to real data
+    const { CartService } = await import("./api/CartService.js");
+    await CartService.loadCart();
+  } catch (error) {
+    console.error("[App] Failed to load cart globally:", error);
+  }
+
   // Init Header
   await headerController.init();
 
@@ -31,10 +39,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       const { headerController } =
         await import("./controllers/HeaderController.js");
       await headerController.init();
-
-      // Load initial cart state globally
-      const { CartService } = await import("./api/CartService.js");
-      await CartService.loadCart();
 
       const { cartController } =
         await import("./controllers/CartController.js");
